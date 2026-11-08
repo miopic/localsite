@@ -302,7 +302,57 @@ class activitiesController extends Controller
 		$this->set("calls", $stravaCalls);
 		
 	}
+    function swimPaceResults($record)
+    {
+       
+        //$record['streamTime'], $record['streamDistance']
+        $times = json_decode($record['streamTime']);
+        $distances = json_decode($record['streamDistance']);
+       
+           $sets = array();
+        $j = 0;
+        $totalTime = 0;
 
+        $prevTime = 0;
+        $prevDist = 0;
+        //debug(count($times));
+        for ($i = 0; $i < count($times)  ; $i++)
+        {
+            $totalTime = $times[$i];
+            $totalDistance = $distances[$i] / METERS_PER_YARD;
+            //print "<tr><td>$i</td><td>".$distances[$i]."</td><td>".$totalDistance."</td></tr>";
+            //$ans =  (($totalDistance >= (100*($j+1)))  && ($totalDistance < ((100*($j+1))+1))) ? "T" : "F";
+            //if  (($totalDistance >= (100*($j+1)))  && ($totalDistance < ((100*($j+1))+1)))
+            //{ print "<b>";}
+            //print $i.",".$j.",".(100*($j+1)) .", ".((100*($j+1))+1)." [".round($totalDistance, 2).", ". $ans ."]<br>";
+            //if  (($totalDistance >= (100*($j+1)))  && ($totalDistance < ((100*($j+1))+1)))
+            //{ print "</b>";}
+            if (($totalDistance >= (100*($j+1)))  )
+            {
+
+                $sets[$j]['distance'] = $totalDistance;
+                $sets[$j]['mod'] = $totalDistance - (100*($j+1));
+                
+                $sets[$j]['delta_distance'] = $totalDistance - $prevDist;
+                $sets[$j]['delta_distance_percent'] = 100/$sets[$j]['delta_distance'] ;
+                $sets[$j]['total_time'] = $times[$i];
+                $sets[$j]['delta_time'] = $times[$i] - $prevTime;
+                $sets[$j]['extrapolated'] = round($sets[$j]['delta_time'] * $sets[$j]['delta_distance_percent'], 2);
+                $sets[$j]['i'] = $i;
+               
+                $prevTime = $times[$i];
+                $prevDist = $totalDistance;
+                $j++ ;
+            } else {
+               
+            }
+
+        }
+
+        //debug(count($sets));
+        return $sets;
+       
+    }
 	public function view($id = null)
 	{
 		$aMonthAgoForStrava = strtotime("-1 year");
@@ -362,7 +412,16 @@ class activitiesController extends Controller
           
         }
 		$points = $this->strava->decode($record['polyline']);
-		$this->set('points', $points);
+		//calc 100 pace if its swimming
+        $sets = null;
+        if ($record['activitytype_id'] == SWIMMING)
+        {
+
+            $sets = $paces = $this->swimPaceResults($record);
+        }
+        $this->set('sets', $sets);
+
+        $this->set('points', $points);
         //find the record that is prior to this one in time
 		$previous =$this->activities->find(array('conditions'=>'activities.start_date_local < "'.$record['start_date_local'].'"', 'limit'=>1, 'order'=>'activities.start_date_local DESC'));
 		$this->set('previous',array_pop($previous));

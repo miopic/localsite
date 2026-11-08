@@ -112,8 +112,6 @@ if (isset($record))
 
 <div class="tab-content" id="nav-tabContent">
 	<div class="tab-pane fade show active" id="nav-overview" role="tabpanel" aria-labelledby="nav-overview-tab" tabindex="0">
-
-
 		<?php
 		if (isset($points) && (count($points) > 0) && ($mapsEnabled))
 		{
@@ -127,6 +125,8 @@ if (isset($record))
 
 		<?php
 		}
+
+   
 		if (($record['activitytype_id'] != SWIMMING)  && ($record['streamAltitude'] != ''))
 		{
 ?>
@@ -188,25 +188,40 @@ if (isset($record))
 	?>
 
 	</div>
-	
+    <?php
+    if ($record['activitytype_id'] == SWIMMING)
+    {
+    ?>    
+        <div class="tab-pane fade" id="nav-100s" role="tabpanel" aria-labelledby="nav-100s-tab" tabindex="0">
+            <div class="row">
+                <table class="table table-striped table-bordered table-hover table-responsive">
+                <thead class="table-dark ">
+                        <tr>
+                            <th scope="col">Distance</th>
+                    
+                            <th scope="col">Pace</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    <?php
+                        print("<h4>count ".count($sets)."</h4");
+                        for ($i = 0; $i < count($sets); $i++)
+                        {
+                    ?>
+                        <tr><td><?=100*($i+1)?></td><td><?= $this->stopwatch->elapsed($sets[$i]['extrapolated'])?></td></tr>
+                    <?php
+                        }
+                    ?>
+                    </tbody>
+                </table>
+       
+            </div>
+        </div>    
+	<?php
+    }	
+    ?> 
 
-
-<?php
-		if (isset($efforts) && (count($efforts) > 0))
-		{
-?>
-			<div class="tab-pane fade" id="nav-efforts" role="tabpanel" aria-labelledby="nav-efforts-tab" tabindex="0">
-				<div class="row">
-					<h4>Efforts</h4>
-					<?=$this->element('activitiesEffortsList')?>
-				</div>
-			</div>
-<?php
-		}
-
-?>
-
-		<div class="tab-pane fade" id="nav-detail" role="tabpanel" aria-labelledby="nav-detail-tab" tabindex="0">
+        <div class="tab-pane fade" id="nav-detail" role="tabpanel" aria-labelledby="nav-detail-tab" tabindex="0">
 			<div class="row">
 				<table class="table table-striped table-bordered table-hover table-responsive">
 					<thead class="table-dark ">
@@ -253,4 +268,5 @@ if (isset($record))
 {
 	echo '<h1> NO RECORD DEFINED</h1>';
 }
+
 ?>

@@ -13,10 +13,10 @@
 		?>
 
 <?php
-  	if (isset($efforts) && (count($efforts) > 0))
+  	if ($record['activitytype_id'] == SWIMMING)
 		{
 ?>
-    	<button class="nav-link" id="nav-efforts-tab" data-bs-toggle="tab" data-bs-target="#nav-efforts" type="button" role="tab" aria-controls="nav-efforts" aria-selected="false">Efforts (<?=count($efforts)?>)</button>
+    	<button class="nav-link" id="nav-100s-tab" data-bs-toggle="tab" data-bs-target="#nav-100s" type="button" role="tab" aria-controls="nav-efforts" aria-selected="false">100s</button>
 <?php
 		}
 ?>
