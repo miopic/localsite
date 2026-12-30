@@ -60,11 +60,11 @@
 				    <label for="distance" class="form-label" >Distance</label>
 				    <input type="text" class="form-control" id="distance" name="distance" value="<?=$distance?>">  
 				</div>
-				<!--
+				
 				<div class="mb-2">
 				    <label for="calories" class="form-label" >total_elevation_gain</label>
 				     <input type="text" class="form-control" id="total_elevation_gain" name="total_elevation_gain" value="<?=$record['total_elevation_gain']?>">  
-				</div>-->
+				
 				<div class="mb-2">
 				    <label for="calories" class="form-label" >calories</label>
 				     <input type="text" class="form-control" id="calories" name="calories" value="<?=$calories?>">  

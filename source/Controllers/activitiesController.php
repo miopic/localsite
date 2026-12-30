@@ -453,6 +453,7 @@ class activitiesController extends Controller
     	} else 
     	//UNITS_STATUTE
     	{ 
+     
     
     		if (is_null($this->data['total_elevation_gain']) || ($this->data['total_elevation_gain'] == ''))
 				{
@@ -462,10 +463,11 @@ class activitiesController extends Controller
 					$this->data['total_elevation_gain'] = $this->data['total_elevation_gain']  * METERS_PER_FOOT;
 				}
 						
-    		//if its statues and swimming than the distance is yards convert to meters.  if its statues and anything else its miles and is converted to meters
-    		$this->data['distance'] = $this->data['activitytype_id'] == SWIMMING ? $this->data['distance'] * METERS_PER_YARD:  $this->data['distance']  * METERS_PER_MILE ;
+    		//if its statute and swimming than the distance is yards convert to meters.  if its statues and anything else its miles and is converted to meters
+ 
+    		$this->data['distance'] = $this->data['activitytype_id'] == SWIMMING ? $this->data['distance'] * METERS_PER_YARD:  $this->data['distance']  *  METERS_PER_MILE ;
     	
-    			
+
     	}
     	
       $s = $this->activities->update( $this->data);
