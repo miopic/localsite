@@ -2,3 +2,5 @@
 .env
 .env.*
 source/Config/database.php
+localsite.sublime-project
+source/app.sublime-workspace
